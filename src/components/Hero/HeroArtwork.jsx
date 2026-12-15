@@ -4,11 +4,12 @@ function HeroArtwork() {
   const [hasArtwork, setHasArtwork] = useState(true)
 
   return (
-    <div className={`hero-artwork${hasArtwork ? '' : ' hero-artwork-fallback'}`} aria-hidden="true">
+    <div className="hero-artwork" aria-hidden="true">
       {hasArtwork && (
         <img
-          src="/assets/hero/hero-background.png"
+          src="/assets/hero/hero-trinity.jpg"
           alt=""
+          fetchPriority="high"
           onError={() => setHasArtwork(false)}
         />
       )}

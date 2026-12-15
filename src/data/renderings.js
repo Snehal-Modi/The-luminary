@@ -1,1 +1,60 @@
-export const renderings = []
+// Every still in the portfolio. `category` drives the filter on the Renderings page.
+const r = (id, title, category, detail, description, extra = {}) => ({
+  id,
+  title,
+  category,
+  detail,
+  description,
+  image: `/assets/renderings/${extra.file ?? id}.jpg`,
+  ...extra,
+})
+
+export const categories = ['All', 'Rings', 'Necklaces', 'Earrings', 'Bracelets', 'Gemstones', 'Collections']
+
+export const renderings = [
+  r('etoile', 'Étoile', 'Rings', 'Marquise & princess cluster · Platinum', 'A snowflake of marquise and princess cuts, laid on midnight satin so every facet has something dark to answer.', { feature: true }),
+  r('trinity', 'Trinity', 'Rings', 'Bridal set · White gold', 'Three rings and a single shaft of light across grained leather — the studio’s signature key light.'),
+  r('emerald-cut', 'Hall of Mirrors', 'Gemstones', 'Emerald-cut diamond · 5 ct study', 'Step cuts are the hardest stones to light: long, flat facets that either flash white or fall black.'),
+  r('azure', 'Azure', 'Rings', 'Sapphire toi-et-moi · Rose gold', 'Two stones, one crossing band, and a lattice of blue light drawn through the dark.'),
+  r('pear-coal', 'Ember', 'Rings', 'Pear brilliant · Platinum', 'A pear solitaire set against anthracite — a study in a single, patient light.', { file: 'render-01-pear-coal' }),
+  r('empress', 'Empress', 'Necklaces', 'Emerald & diamond halo pendant', 'A deep green table framed in brilliant-cut white. The classic made to look inevitable.'),
+  r('trio', 'Three Graces', 'Necklaces', 'Diamond halo pendants · White gold', 'Three pendants on hairline chains, staggered so each has its own pool of light.'),
+  r('corolla', 'Corolla', 'Rings', 'Sapphire petal cluster · Rose gold', 'Cabochon petals around a pavé heart, lit to keep the blue saturated rather than black.'),
+  r('solitaire-noir', 'Nocturne', 'Rings', 'Round brilliant · Rose gold', 'Concentric shadow, one point of fire. Rendered on a lacquered black field.', { file: 'render-02-solitaire-noir' }),
+  r('sovereign', 'Sovereign', 'Necklaces', 'Sapphire & diamond rivière', 'Baguettes and brilliants in procession — a necklace rendered link by link.'),
+  r('chandelier', 'Chandelier', 'Earrings', 'Diamond drop earrings · White gold', 'Tiered drops suspended over warm sand, each tier catching a different softbox.'),
+  r('duet', 'Duet', 'Rings', 'Halo ring & eternity band · Rose gold', 'A pair composed on a deep blue ground: one standing, one at rest.'),
+  r('halo-glimmer', 'Aurora', 'Rings', 'Halo · Rose gold', 'A halo caught in a field of scattered light — warmth held in pavé.', { file: 'render-03-halo-glimmer' }),
+  r('rubies', 'Pigeon Blood', 'Gemstones', 'Rough ruby study', 'Uncut crystals lit from behind to show the colour living inside the stone.'),
+  r('midnight-line', 'Midnight Line', 'Bracelets', 'Sapphire & diamond line bracelet', 'Marquise sapphires alternating with brilliants, drawn across a dark fold of silk.'),
+  r('regent', 'Regent', 'Rings', 'Emerald halo ring · White gold', 'Presented in the box — the frame every customer eventually sees it in.'),
+  r('riviere', 'Violette', 'Necklaces', 'Amethyst suite · Necklace & earrings', 'A full parure on warm leather. Purple is unforgiving; the light is kept soft and wide.'),
+  r('halo-studs', 'Halo Studs', 'Earrings', 'Diamond halo studs · Platinum', 'A matched pair on brushed steel, focus pulled to the nearer stone.'),
+  r('twin-halo', 'Twin Halo', 'Rings', 'Three-stone ring pair · Rose gold', 'Two rings on a split field of teal and white — a catalogue frame with a point of view.'),
+  r('topaz-ice', 'Ice & Sky', 'Gemstones', 'Diamond & blue topaz · Loose stones', 'Two brilliants side by side: the same cut, read in white and in blue.'),
+  r('kada', 'Kada', 'Bracelets', 'Engraved bangles · Yellow gold', 'Stacked bangles with hand-engraved texture, lit low to rake across the relief.'),
+  r('pedestal', 'Pedestal', 'Rings', 'Diamond cluster ring · Rose gold', 'A cocktail ring raised on navy suede — the display stand as stage.'),
+  r('gold-tray', 'Atelier', 'Collections', 'Collection · Yellow gold', 'Pieces at rest on carved wood — the quiet inventory of a studio.', { file: 'render-05-gold-tray' }),
+  r('pearl-drop', 'Pearl Drop', 'Earrings', 'Crystal & pearl chandelier earrings', 'Soft daylight, cream linen, dried gypsophila. A bridal frame.'),
+  r('blue-hour', 'Blue Hour', 'Rings', 'Sapphire three-stone · White gold', 'The clean white catalogue frame — nothing in the picture but the piece.'),
+  r('coil', 'Coil', 'Bracelets', 'Wrap bangle · Yellow gold', 'A coiled cuff on its stand, gold against warm stone.'),
+  r('verde', 'Verde', 'Rings', 'Emerald & diamond cluster · White gold', 'Green against sky blue — a playful colour-block for campaign use.'),
+  r('cornflower', 'Cornflower', 'Earrings', 'Sapphire studs · Rose gold', 'Small pieces need big light. A soft blue sweep carries the pair.'),
+  r('minimal-gold', 'Lattice', 'Necklaces', 'Pendants · Fine gold', 'Fretwork and a single disc on a pale ground. Negative space as ornament.', { file: 'render-07-coin-study' }),
+  r('shadowplay', 'Shadowplay', 'Rings', 'Diamond band · Yellow gold', 'A blind’s shadow falls across the frame; the ring sits exactly where it breaks.'),
+  r('mangal', 'Mangal', 'Necklaces', 'Beaded gold pendant necklace', 'On the bust, in the boutique — how the piece will be met in person.'),
+  r('bands', 'Bands', 'Rings', 'Wedding bands · Yellow gold', 'A row of bands on a display block, depth of field doing the editing.'),
+  r('sprig', 'Sprig', 'Earrings', 'Emerald leaf studs · White gold', 'Dappled leaf shadow, hard sun. The setting does the storytelling.'),
+  r('open-cuff', 'Open Cuff', 'Rings', 'Sculptural open ring · Yellow gold', 'Polished gold reflecting a room that does not exist — the pleasure of a built environment.'),
+  r('moonstrand', 'Moonstrand', 'Bracelets', 'Moonstone bead bracelet', 'Milky stones on indigo cloth; translucency rendered with subsurface light.'),
+  r('rose-box', 'Rosé', 'Rings', 'Emerald halo ring · Presentation box', 'A velvet box in dusty pink — packaging rendered with the same care as the jewel.'),
+  r('olive', 'Olive', 'Rings', 'Pear emerald ring · White gold', 'Tone on tone: green stone, olive paper, one curved shadow.'),
+  r('ribbon', 'Ribbon', 'Rings', 'Pavé ribbon ring · Rose gold', 'A looping pavé form against graphic planes — architecture at ring scale.'),
+  r('diadem', 'Diadem', 'Collections', 'Sapphire & diamond tiara', 'A crown is all rhythm: repeat, rise, repeat. Lit so the peaks carry the sparkle.'),
+  r('keepsake', 'Keepsake', 'Collections', 'Gold suite · Presentation box', 'Earrings and necklace in their case, light slipping in through the lid.'),
+  r('coin-study', 'Relic', 'Necklaces', 'Medallion pendant · Fine gold', 'A struck medallion resting on an open book — rendered as if it had always been worn.', { file: 'render-06-minimal-gold' }),
+  r('heirloom', 'Heirloom', 'Collections', 'Pearl strand & garnet · Antique silver', 'Pearls pooled on a chased silver tray — warm, low light for pieces with a past.', { image: '/assets/about/heirloom-pearls.jpg' }),
+].map((item, index) => ({ ...item, number: String(index + 1).padStart(2, '0') }))
+
+export const featuredIds = ['trinity', 'emerald-cut', 'azure', 'empress', 'chandelier', 'sovereign']
+export const featured = featuredIds.map((id) => renderings.find((item) => item.id === id))

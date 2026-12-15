@@ -1,0 +1,101 @@
+.node-graph { border: 1px solid var(--color-line-gold); background: #080b17; color: var(--color-ivory); }
+
+.node-graph-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--color-line-dark); scrollbar-width: none; }
+.node-graph-tabs::-webkit-scrollbar { display: none; }
+.node-graph-tab {
+  position: relative;
+  flex: 1 0 auto;
+  padding: 1.05rem 1.4rem;
+  border: 0;
+  background: none;
+  color: rgba(246, 241, 230, 0.6);
+  cursor: pointer;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.node-graph-tab + .node-graph-tab { border-left: 1px solid var(--color-line-dark); }
+.node-graph-tab:hover { color: var(--color-ivory); }
+.node-graph-tab.is-active { background: rgba(201, 165, 92, 0.1); color: var(--color-gold-bright); }
+.node-graph-tab.is-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--gradient-gold); content: ''; }
+
+.node-graph-head { padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) 0.6rem; }
+.node-graph-head h3 { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; line-height: 1.05; }
+.node-graph-head p { max-width: 54rem; margin: 0; color: rgba(246, 241, 230, 0.72); }
+
+.node-graph-stage { overflow-x: auto; padding: 0.8rem clamp(0.6rem, 2vw, 1.4rem) 0.4rem; scrollbar-color: var(--color-champagne) transparent; scrollbar-width: thin; }
+.node-graph-stage svg { display: block; width: 100%; min-width: 60rem; height: auto; }
+
+.node { cursor: pointer; outline: none; }
+.node-body { fill: #151b33; stroke: rgba(246, 241, 230, 0.16); stroke-width: 1; transition: stroke var(--transition-fast), fill var(--transition-fast); }
+.node.is-active .node-body { fill: #1a2140; stroke: var(--color-champagne); stroke-width: 1.5; filter: drop-shadow(0 0 10px rgba(201, 165, 92, 0.35)); }
+.node:focus-visible .node-body { stroke: var(--color-gold-bright); stroke-width: 2; }
+.node-title { fill: #fff; font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+.node-label { fill: rgba(246, 241, 230, 0.86); font-family: var(--font-body); font-size: 11.5px; }
+.node-value { fill: var(--color-gold-bright); font-family: var(--font-mono); font-size: 10.5px; }
+.node-socket { fill: #c7c29b; stroke: #080b17; stroke-width: 1.5; }
+
+.node-input .node-head { fill: #7b3345; }
+.node-texture .node-head { fill: #8a5a22; }
+.node-convert .node-head { fill: #2b6a8c; }
+.node-vector .node-head { fill: #4b4296; }
+.node-shader .node-head { fill: #2f7a53; }
+.node-mix .node-head { fill: #3c7a3a; }
+.node-output .node-head { fill: #6e2c2c; }
+.node-light .node-head { fill: #9a7a22; }
+.node-filter .node-head { fill: #5a4a8a; }
+.node-color .node-head { fill: #8a7d22; }
+
+.node-wire path { fill: none; stroke-linecap: round; }
+.node-wire-base { stroke: rgba(199, 194, 155, 0.5); stroke-width: 2; }
+.node-wire-flow { stroke: var(--color-gold-bright); stroke-width: 2; stroke-dasharray: 4 14; opacity: 0.55; animation: wire-flow 1.2s linear infinite; }
+.node-wire.is-lit .node-wire-base { stroke: var(--color-champagne); stroke-width: 2.5; }
+.node-wire.is-lit .node-wire-flow { opacity: 1; }
+@keyframes wire-flow { to { stroke-dashoffset: -18; } }
+
+.node-graph-hint { margin: 0; padding: 0.2rem clamp(1.2rem, 3vw, 2.2rem) 1rem; color: rgba(246, 241, 230, 0.45); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.node-graph-info {
+  display: flex;
+  min-height: 7.5rem;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 clamp(1.2rem, 3vw, 2.2rem);
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--color-line-gold);
+  background: rgba(201, 165, 92, 0.07);
+}
+.node-graph-info strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; line-height: 1.1; }
+.node-graph-info p { max-width: 56rem; margin: 0.35rem 0 0; color: rgba(246, 241, 230, 0.8); }
+.node-dot { width: 0.8rem; height: 0.8rem; flex: none; margin-top: 0.45rem; border-radius: 50%; background: var(--color-champagne); }
+.node-dot-input { background: #b0506a; }
+.node-dot-texture { background: #c9862f; }
+.node-dot-convert { background: #3f96c4; }
+.node-dot-vector { background: #7468d6; }
+.node-dot-shader, .node-dot-mix { background: #46b07a; }
+.node-dot-output { background: #b34a4a; }
+.node-dot-light { background: #e0b53a; }
+.node-dot-filter { background: #8b74d0; }
+.node-dot-color { background: #cdbb3a; }
+
+.node-graph-steps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 1.2rem clamp(1.2rem, 3vw, 2.2rem) clamp(1.4rem, 3vw, 2.2rem); list-style: none; }
+.node-graph-steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-line-dark);
+  border-radius: 999px;
+  background: none;
+  color: rgba(246, 241, 230, 0.75);
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+.node-graph-steps button span { color: var(--color-champagne); font-family: var(--font-accent); font-size: 0.66rem; letter-spacing: 0.1em; }
+.node-graph-steps li.is-active button,
+.node-graph-steps button:hover { border-color: var(--color-champagne); background: rgba(201, 165, 92, 0.12); color: var(--color-gold-bright); }
+
+@media (prefers-reduced-motion: reduce) { .node-wire-flow { animation: none; } }

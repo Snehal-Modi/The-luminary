@@ -1,15 +1,24 @@
 :root {
-  --color-ivory: #f3efe7;
-  --color-sand: #ded6c9;
-  --color-espresso: #211c18;
-  --color-taupe: #8a7d6d;
-  --color-champagne: #b89a68;
-  --color-bronze: #76624b;
+  /* Royal palette — midnight ink, warm ivory, burnished gold */
+  --color-ivory: #f6f1e6;
+  --color-sand: #e8dfcc;
+  --color-espresso: #0b0f1e; /* midnight ink (name kept for existing rules) */
+  --color-charcoal: #131931;
+  --color-royal: #1b2452;
+  --color-royal-soft: #26316b;
+  --color-taupe: #6d665a;
+  --color-champagne: #c9a55c; /* gold */
+  --color-gold-bright: #ecd49c;
+  --color-bronze: #7d5e26; /* gold that stays readable on ivory */
   --color-near-black: var(--color-espresso);
-  --color-charcoal: #302923;
-  --color-muted-bronze: var(--color-taupe);
-  --color-line: rgba(33, 28, 24, 0.18);
-  --color-line-dark: rgba(243, 239, 231, 0.18);
+  --color-muted-bronze: #9c927f;
+  --color-line: rgba(11, 15, 30, 0.16);
+  --color-line-dark: rgba(246, 241, 230, 0.16);
+  --color-line-gold: rgba(201, 165, 92, 0.42);
+  --gradient-gold: linear-gradient(115deg, #9a7430 0%, #ecd49c 38%, #c09a4e 62%, #f3e2b6 100%);
+  --gradient-night: radial-gradient(ellipse at 78% 0%, rgba(38, 49, 107, 0.55), transparent 55%),
+    linear-gradient(180deg, #0b0f1e 0%, #0e1328 100%);
+
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -17,13 +26,21 @@
   --space-5: 3rem;
   --space-6: 5rem;
   --space-7: 8rem;
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-accent: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
   --text-sm: 0.75rem;
   --text-base: 1rem;
-  --text-lg: clamp(1.15rem, 1.6vw, 1.5rem);
-  --text-hero: clamp(4.25rem, 13vw, 12rem);
-  --tracking-wide: 0.16em;
-  --transition-fast: 180ms ease;
-  --transition-slow: 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  --text-lg: clamp(1.08rem, 1.5vw, 1.35rem);
+  --text-hero: clamp(3.4rem, 11vw, 10rem);
+  --tracking-wide: 0.2em;
+
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+  --max: 86rem;
+
+  --transition-fast: 160ms ease;
+  --transition-slow: 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
